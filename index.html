@@ -11,8 +11,8 @@
     :root {
       --bg: #121110;
       --bg-elevated: #1b1917;
-      --surface: rgba(28, 25, 22, 0.86);
-      --surface-hover: rgba(38, 34, 30, 0.96);
+      --surface: rgba(28, 25, 22, 0.88);
+      --surface-hover: rgba(40, 36, 32, 0.97);
       --border: rgba(255, 244, 224, 0.12);
       --border-accent: rgba(229, 178, 76, 0.45);
       --text: #f7f3eb;
@@ -21,6 +21,7 @@
       --gold-bright: #f4cb73;
       --terracotta: #d96b43;
       --whatsapp: #25d366;
+      --success: #38c172;
       --radius-lg: 20px;
       --radius-md: 14px;
       --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
@@ -55,8 +56,11 @@
       color: inherit;
     }
 
-    button {
+    button, input, select, textarea {
       font-family: inherit;
+    }
+
+    button {
       cursor: pointer;
     }
 
@@ -70,7 +74,7 @@
       justify-content: space-between;
       gap: 16px;
       padding: 14px clamp(16px, 5vw, 64px);
-      background: rgba(18, 17, 16, 0.84);
+      background: rgba(18, 17, 16, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -150,6 +154,12 @@
       font-weight: 700;
     }
 
+    .btn-danger-soft {
+      background: rgba(217, 107, 67, 0.14);
+      border-color: rgba(217, 107, 67, 0.45);
+      color: #f6b39c;
+    }
+
     .cart-trigger {
       position: relative;
     }
@@ -181,12 +191,12 @@
     /* Hero */
     .hero {
       position: relative;
-      min-height: 76vh;
+      min-height: 74vh;
       display: flex;
       align-items: center;
       padding: clamp(56px, 9vw, 110px) clamp(16px, 5vw, 64px);
       background-image:
-        linear-gradient(105deg, rgba(14, 13, 12, 0.92) 0%, rgba(14, 13, 12, 0.72) 55%, rgba(14, 13, 12, 0.45) 100%),
+        linear-gradient(105deg, rgba(14, 13, 12, 0.93) 0%, rgba(14, 13, 12, 0.74) 58%, rgba(14, 13, 12, 0.46) 100%),
         url('devanture.jpg');
       background-size: cover;
       background-position: center;
@@ -258,7 +268,7 @@
       width: 100%;
       max-width: 1240px;
       margin: 0 auto;
-      padding: clamp(56px, 7vw, 92px) clamp(16px, 5vw, 32px);
+      padding: clamp(52px, 7vw, 88px) clamp(16px, 5vw, 32px);
     }
 
     .section-header {
@@ -267,7 +277,7 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 18px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .section-kicker {
@@ -287,8 +297,8 @@
 
     .section-note {
       color: var(--muted);
-      font-size: 0.9rem;
-      max-width: 46ch;
+      font-size: 0.92rem;
+      max-width: 48ch;
     }
 
     /* Contrôles du menu */
@@ -312,12 +322,12 @@
     }
 
     .filter-btn {
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       transition: all 0.2s ease;
     }
@@ -347,7 +357,7 @@
     /* Grille des plats */
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 24px;
     }
 
@@ -399,7 +409,7 @@
       left: 12px;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(18, 17, 16, 0.82);
+      background: rgba(18, 17, 16, 0.84);
       backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       font-size: 0.76rem;
@@ -424,7 +434,7 @@
 
     .dish-name {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.5rem;
+      font-size: 1.48rem;
       font-weight: 700;
       line-height: 1.15;
     }
@@ -521,6 +531,48 @@
       font-weight: 700;
     }
 
+    /* Présentation du restaurant */
+    .about-card {
+      padding: clamp(24px, 4vw, 40px);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(28, 25, 22, 0.95), rgba(18, 17, 16, 0.98));
+      border: 1px solid var(--border-accent);
+      display: grid;
+      gap: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-lead {
+      font-size: 1.04rem;
+      color: var(--text);
+      max-width: 72ch;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .pillar {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 244, 224, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .pillar h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .pillar p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
     /* Contact */
     .contact-box {
       display: grid;
@@ -574,14 +626,15 @@
     }
 
     .drawer {
-      width: min(100%, 410px);
+      width: min(100%, 440px);
       height: 100%;
       background: var(--bg-elevated);
       border-left: 1px solid var(--border);
-      padding: 24px 20px;
+      padding: 22px 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
+      overflow-y: auto;
     }
 
     .drawer-head {
@@ -589,7 +642,7 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
+      padding-bottom: 12px;
     }
 
     .drawer-head h2 {
@@ -609,31 +662,37 @@
     }
 
     .cart-items {
-      flex: 1;
-      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      min-height: 90px;
     }
 
     .cart-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 12px;
       border-radius: var(--radius-md);
       background: var(--surface);
       border: 1px solid var(--border);
     }
 
-    .qty-controls {
+    .cart-row-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .qty-controls button {
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-controls button,
+    .remove-btn {
       width: 28px;
       height: 28px;
       border-radius: 8px;
@@ -643,20 +702,70 @@
       font-weight: 700;
     }
 
+    .remove-btn {
+      color: #f6b39c;
+      border-color: rgba(217, 107, 67, 0.35);
+    }
+
+    .order-form {
+      display: grid;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 244, 224, 0.05);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+    }
+
     .drawer-foot {
       border-top: 1px solid var(--border);
-      padding-top: 14px;
+      padding-top: 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .total-line {
       display: flex;
       justify-content: space-between;
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--gold-bright);
+    }
+
+    .drawer-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .status-msg {
+      min-height: 20px;
+      font-size: 0.84rem;
+      color: var(--success);
     }
 
     /* Lightbox */
@@ -749,6 +858,7 @@
     <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
       <a href="#menu">La Carte</a>
       <a href="#formules">Formules</a>
+      <a href="#a-propos">À propos</a>
       <a href="#contact">Contact</a>
     </nav>
 
@@ -766,7 +876,7 @@
       <div class="eyebrow">Livraison gratuite à N'dotré</div>
       <h1>Restaurant <span>Las Vegas</span></h1>
       <p>
-        Cuisine généreuse, shawarma, pâtisserie et glacier. Parcourez nos plats, composez votre commande en quelques clics et envoyez-la directement sur WhatsApp.
+        Cuisine généreuse, shawarma, pâtisserie et glacier. Ajoutez vos plats au panier, précisez votre mode de réception et envoyez la commande directement sur WhatsApp.
       </p>
       <div class="hero-cta">
         <a href="#menu" class="btn btn-gold">Découvrir la carte</a>
@@ -775,53 +885,4 @@
         </a>
       </div>
       <div class="hero-meta">
-        <span>Tél. : <strong><a href="tel:+2250758050446">07 58 05 04 46</a></strong></span>
-        <span>Second numéro : <strong><a href="tel:+2250506821575">05 06 82 15 75</a></strong></span>
-      </div>
-    </div>
-  </section>
-
-  <main>
-    <section class="container" id="menu">
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">Sélection du jour</div>
-          <h2 class="section-title">La Carte &amp; les Prix</h2>
-        </div>
-        <p class="section-note">
-          Les tarifs affichés en FCFA sont des repères indicatifs à ajuster selon votre grille officielle.
-        </p>
-      </div>
-
-      <div class="toolbar">
-        <div class="filters" role="tablist" aria-label="Filtrer la carte">
-          <button type="button" class="filter-btn is-active" data-filter="all">Tout</button>
-          <button type="button" class="filter-btn" data-filter="plats">Plats</button>
-          <button type="button" class="filter-btn" data-filter="specialites">Spécialités</button>
-          <button type="button" class="filter-btn" data-filter="facade">Ambiance</button>
-        </div>
-        <input type="search" class="search-input" id="searchInput" placeholder="Rechercher un plat...">
-      </div>
-
-      <div class="menu-grid" id="menuGrid">
-        <article class="dish-card" data-category="plats" data-name="plateau plats maison grillades accompagnements">
-          <div class="dish-media">
-            <img src="plats.jpg" alt="Plateau de plats maison Las Vegas" loading="lazy">
-            <span class="dish-tag">Plats</span>
-          </div>
-          <div class="dish-body">
-            <div class="dish-top">
-              <h3 class="dish-name">Plateau Maison</h3>
-              <span class="dish-price">6 500 FCFA</span>
-            </div>
-            <p class="dish-desc">Assiette complète avec accompagnements, sauces et garniture fraîche.</p>
-            <div class="dish-footer">
-              <span class="price-hint">Prix indicatif</span>
-              <button type="button" class="add-btn" data-id="plats" data-name="Plateau Maison" data-price="6500">Ajouter</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="dish-card" data-category="plats" data-name="poisson braise frit specialite">
-          <div class="dish-media">
-            <img src="poisson
+        <span>Tél. : <strong
