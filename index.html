@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Salon de coiffure mixte à Abidjan : prestations, tarifs, galerie et réservation par WhatsApp.">
+<title>Salon Éclat</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@600;800&display=swap">
+<style>
+:root {
+  --bg: #F8FBFA;
+  --surface: #EAF4F1;
+  --ink: #0E2321;
+  --muted: #4C6663;
+  --line: #D1E4DF;
+  --brand: #0F766E;
+  --brand-2: #0A4A45;
+  --brand-ink: #FFFFFF;
+  --hero-kicker: #FFB8A8;
+  --accent: #D9422B;
+  --accent-ink: #FFFFFF;
+  --wa: #1FA855;
+  --wa-ink: #FFFFFF;
+  --font-display: "Syne", "Trebuchet MS", sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A1B19; --surface: #102927; --ink: #E8F5F3; --muted: #9CBDB8; --line: #1E4440;
+    --brand: #0F5F59; --brand-2: #072F2C; --hero-kicker: #FF9C87;
+    --accent: #FF8A73; --accent-ink: #2A0A03;
+    --wa: #2BC46B; --wa-ink: #04200F; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body);
+  font-size: 16px; line-height: 1.55; padding-bottom: 5rem;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.wrap { max-width: 62rem; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.demo-note { background: var(--accent); color: var(--accent-ink); font-size: 0.8125rem; font-weight: 500; text-align: center; padding: 0.5rem 0; }
+.hero { background: linear-gradient(165deg, var(--brand), var(--brand-2)); color: var(--brand-ink); padding: 0.75rem 0 3rem; }
+.hero nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0.5rem 0 2.5rem; }
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.02em; }
+.hero nav ul { display: flex; gap: 1.1rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; font-size: 0.9375rem; }
+.hero nav a { text-decoration: none; opacity: 0.85; }
+.hero nav a:hover { opacity: 1; text-decoration: underline; }
+.kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; font-weight: 700; color: var(--accent); }
+.hero .kicker { color: var(--hero-kicker); }
+.hero h1 { font-size: clamp(2.25rem, 9vw, 4.25rem); font-weight: 800; margin: 0.6rem 0 1rem; max-width: 14ch; }
+.hero p.lead { max-width: 34rem; font-size: 1.0625rem; opacity: 0.9; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.7rem 1.4rem; border-radius: 999px; border: 2px solid transparent; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn-wa { background: var(--wa); color: var(--wa-ink); }
+.btn-ghost { border-color: currentColor; background: transparent; color: inherit; }
+.btn-accent { background: var(--accent); color: var(--accent-ink); }
+.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+section { padding: 3.25rem 0; }
+section.alt { background: var(--surface); }
+section h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin: 0.4rem 0 1.5rem; }
+.about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; }
+.about > * { min-width: 0; }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.9rem 1rem; display: flex; justify-content: space-between; gap: 1rem; }
+.facts b { font-family: var(--font-display); }
+.prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.prices > * { min-width: 0; }
+.price-card { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; }
+.price-card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+.price-card ul { list-style: none; margin: 0; padding: 0; }
+.price-card li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-top: 1px dashed var(--line); }
+.price-card li:first-child { border-top: 0; }
+.price-card li span:last-child { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.small { color: var(--muted); font-size: 0.875rem; margin-top: 1rem; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; }
+.tile { aspect-ratio: 1; max-width: 100%; border-radius: 14px; display: flex; align-items: flex-end; padding: 0.6rem; font-size: 0.8125rem; font-weight: 700; color: #fff; background: linear-gradient(145deg, var(--c1), var(--c2)); }
+.tile:nth-child(1) { --c1: #14A39A; --c2: #0A4A45; }
+.tile:nth-child(2) { --c1: #F0735C; --c2: #A52E1B; }
+.tile:nth-child(3) { --c1: #0F766E; --c2: #063B37; }
+.tile:nth-child(4) { --c1: #F59B86; --c2: #C9482F; }
+.tile:nth-child(5) { --c1: #2DB8AD; --c2: #0F766E; }
+.tile:nth-child(6) { --c1: #E4573D; --c2: #7C2314; }
+form { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 1.25rem; display: grid; gap: 1rem; max-width: 34rem; }
+label { display: grid; gap: 0.35rem; font-weight: 700; font-size: 0.9375rem; }
+input, select, textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.8rem; min-height: 48px; width: 100%; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.row > * { min-width: 0; }
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.contact > * { min-width: 0; }
+.contact dl { margin: 0; display: grid; gap: 0.9rem; }
+.contact dt { font-weight: 700; font-family: var(--font-display); }
+.contact dd { margin: 0; color: var(--muted); }
+.map-box { border-radius: 16px; border: 1px dashed var(--line); min-height: 220px; display: grid; place-items: center; text-align: center; padding: 1.25rem; background: var(--surface); }
+footer { border-top: 1px solid var(--line); padding: 1.5rem 0; font-size: 0.875rem; color: var(--muted); }
+.wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 20; box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+@media (max-width: 720px) {
+  .about, .contact, .row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: transform 0.15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+}
+</style>
+</head>
+<body>
+
+<div class="demo-note"><div class="wrap">Site de démonstration : tous les noms, tarifs et coordonnées sont des exemples à remplacer.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Navigation principale">
+      <span class="logo" id="biz-name">Salon Éclat</span>
+      <ul>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#tarifs">Tarifs</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#reserver">Réserver</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <p class="kicker">Coiffure mixte · Abidjan</p>
+    <h1>Votre style, bien coiffé.</h1>
+    <p class="lead">Coupes, tresses, soins et coiffures de fête pour femmes, hommes et enfants. Réservez en quelques secondes par WhatsApp.</p>
+    <div class="actions">
+      <a class="btn btn-wa" data-wa href="https://wa.me/" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a>
+      <a class="btn btn-ghost" href="#reserver">Prendre rendez-vous</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="apropos">
+    <div class="wrap about">
+      <div>
+        <p class="kicker">À propos</p>
+        <h2>Un salon de quartier, un travail soigné</h2>
+        <p>Remplacez ce texte par la présentation réelle du salon : son histoire, son équipe, ses spécialités et ce qui plaît à ses clients. Deux ou trois phrases simples suffisent.</p>
+      </div>
+      <ul class="facts">
+        <li><span>Clientèle</span><b>Femmes, hommes, enfants</b></li>
+        <li><span>Horaires</span><b>Lun-Sam · 8h-19h (exemple)</b></li>
+        <li><span>Réservation</span><b>Par WhatsApp</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tarifs" class="alt">
+    <div class="wrap">
+      <p class="kicker">Prestations</p>
+      <h2>Nos tarifs</h2>
+      <div class="prices">
+        <article class="price-card">
+          <h3>Femmes</h3>
+          <ul>
+            <li><span>Shampoing + brushing</span><span>5 000 F</span></li>
+            <li><span>Tresses simples</span><span>10 000 F</span></li>
+            <li><span>Tissage</span><span>15 000 F</span></li>
+            <li><span>Soin capillaire</span><span>7 000 F</span></li>
+          </ul>
+        </article>
+        <article class="price-card">
+          <h3>Hommes</h3>
+          <ul>
+            <li><span>Coupe classique</span><span>2 000 F</span></li>
+            <li><span>Coupe + barbe</span><span>3 500 F</span></li>
+            <li><span>Dégradé</span><span>3 000 F</span></li>
+            <li><span>Soin visage</span><span>4 000 F</span></li>
+          </ul>
+        </article>
+        <article class="price-card">
+          <h3>Enfants</h3>
+          <ul>
+            <li><span>Coupe</span><span>1 500 F</span></li>
+            <li><span>Tresses</span><span>5 000 F</span></li>
+            <li><span>Coiffure de fête</span><span>6 000 F</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="small">Prix en francs CFA, donnés à titre d'exemple. Le salon fournit ses vrais tarifs.</p>
+    </div>
+  </section>
+
+  <section id="galerie">
+    <div class="wrap">
+      <p class="kicker">Galerie</p>
+      <h2>Nos réalisations</h2>
+      <div class="gallery">
+        <div class="tile">Photo à ajouter</div>
+        <div class="tile">Photo à ajouter</div>
+        <div class="tile">Photo à ajouter</div>
+        <div class="tile">Photo à ajouter</div>
+        <div class="tile">Photo à ajouter</div>
+        <div class="tile">Photo à ajouter</div>
+      </div>
+      <p class="small">Chaque case sera remplacée par une vraie photo du salon, fournie par le propriétaire.</p>
+    </div>
+  </section>
+
+  <section id="reserver" class="alt">
+    <div class="wrap">
+      <p class="kicker">Réservation</p>
+      <h2>Réservez votre créneau</h2>
+      <form id="booking" novalidate>
+        <label for="name">Votre nom
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="60" required placeholder="Ex. Aïcha">
+        </label>
+        <label for="service">Prestation
+          <select id="service" name="service" required>
+            <option value="">Choisir…</option>
+            <option>Coupe</option>
+            <option>Tresses</option>
+            <option>Tissage</option>
+            <option>Brushing</option>
+            <option>Soin capillaire</option>
+            <option>Coiffure de fête</option>
+          </select>
+        </label>
+        <div class="row">
+          <label for="date">Date
+            <input id="date" name="date" type="date" required>
+          </label>
+          <label for="time">Heure
+            <input id="time" name="time" type="time" required>
+          </label>
+        </div>
+        <label for="note">Précisions (facultatif)
+          <textarea id="note" name="note" rows="2" maxlength="200"></textarea>
+        </label>
+        <button class="btn btn-wa" type="submit">Envoyer ma demande sur WhatsApp</button>
+        <p id="form-msg" class="small" role="status"></p>
+        <a id="wa-fallback" href="https://wa.me/" target="_blank" rel="noopener noreferrer" hidden>Si WhatsApp ne s'ouvre pas, touchez ici.</a>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <p class="kicker">Contact</p>
+        <h2>Venez nous voir</h2>
+        <dl>
+          <div><dt>Adresse</dt><dd>Quartier, Cocody, Abidjan (à compléter)</dd></div>
+          <div><dt>Téléphone / WhatsApp</dt><dd>+225 XX XX XX XX XX (à compléter)</dd></div>
+          <div><dt>Horaires</dt><dd>Lundi au samedi, 8h à 19h (exemple)</dd></div>
+        </dl>
+      </div>
+      <div class="map-box">
+        <div>
+          <p><b>Localisation</b></p>
+          <p class="small">Le lien Google Maps du salon sera ajouté ici.</p>
+          <p style="margin-top:1rem"><a class="btn btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=salon+de+coiffure+Cocody+Abidjan" target="_blank" rel="noopener noreferrer">Ouvrir dans Maps</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Salon Éclat (démonstration). Site réalisé par [votre nom ou agence].</div>
+</footer>
+
+<a class="btn btn-wa wa-float" data-wa href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="Écrire sur WhatsApp">WhatsApp</a>
+
+<script>
+/* ===== Configuration à modifier pour chaque client ===== */
+var CONFIG = {
+  businessName: "Salon Éclat",
+  // Numéro WhatsApp au format international, chiffres seulement. Exemple : "2250700000000"
+  whatsappNumber: "",
+  greeting: "Bonjour, je voudrais des informations."
+};
+/* ======================================================== */
+
+function waUrl(text) {
+  var digits = String(CONFIG.whatsappNumber).replace(/\D/g, "");
+  var base = digits ? "https://wa.me/" + digits : "https://wa.me/";
+  return base + "?text=" + encodeURIComponent(text);
+}
+
+document.title = CONFIG.businessName;
+document.getElementById("biz-name").textContent = CONFIG.businessName;
+document.getElementById("year").textContent = new Date().getFullYear();
+
+var waLinks = document.querySelectorAll("[data-wa]");
+for (var i = 0; i < waLinks.length; i++) {
+  waLinks[i].href = waUrl(CONFIG.greeting);
+}
+
+var dateInput = document.getElementById("date");
+var now = new Date();
+dateInput.min = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+
+document.getElementById("booking").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var msg = document.getElementById("form-msg");
+  var name = f.elements["name"].value.trim();
+  var service = f.elements["service"].value;
+  var date = f.elements["date"].value;
+  var time = f.elements["time"].value;
+  var note = f.elements["note"].value.trim();
+  if (!name || !service || !date || !time) {
+    msg.textContent = "Remplissez le nom, la prestation, la date et l'heure.";
+    return;
+  }
+  var d = date.split("-");
+  var text = "Bonjour, je souhaite réserver.\n" +
+    "Nom : " + name + "\n" +
+    "Prestation : " + service + "\n" +
+    "Date : " + d[2] + "/" + d[1] + "/" + d[0] + " à " + time +
+    (note ? "\nPrécisions : " + note : "");
+  var fb = document.getElementById("wa-fallback");
+  fb.href = waUrl(text);
+  fb.hidden = false;
+  msg.textContent = "Votre message est prêt. Envoyez-le dans WhatsApp pour confirmer la demande.";
+  fb.click();
+});
+</script>
+</body>
+  </html>
