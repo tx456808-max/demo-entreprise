@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Las Vegas — Restaurant, Shawarma, Pâtisserie &amp; Glacier</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Restaurant Las Vegas : chawarma, plats, brochettes, entrées, pâtisserie et glacier. Composez votre panier et commandez par WhatsApp.">
+  <title>Las Vegas — Restaurant, Chawarma, Pâtisserie &amp; Glacier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,13 +25,15 @@
       --gold-bright: #f4cb73;
       --terracotta: #d96b43;
       --whatsapp: #25d366;
+      --danger: #ff9a8a;
       --radius-lg: 20px;
       --radius-md: 14px;
       --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    html { scroll-behavior: smooth; font-size: 16px; scroll-padding-top: 76px; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
@@ -35,493 +41,274 @@
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
+      padding-bottom: 84px;
     }
 
     img { display: block; max-width: 100%; }
     a { color: inherit; }
     button { font-family: inherit; cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+
+    .demo-banner {
+      background: #2a1f10; color: var(--gold-bright); font-size: 0.82rem; text-align: center;
+      padding: 8px 16px; border-bottom: 1px solid var(--border);
+    }
 
     /* Navigation */
     .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px clamp(16px, 5vw, 64px);
-      background: rgba(18, 17, 16, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 800;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px clamp(12px, 5vw, 64px);
+      background: rgba(18, 17, 16, 0.92);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
-
     .brand {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--gold);
-      white-space: nowrap;
+      font-size: 1.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; color: var(--gold); white-space: nowrap;
     }
-
     .nav-links { display: flex; align-items: center; gap: 24px; }
-    .nav-links a {
-      text-decoration: none;
-      font-size: 0.94rem;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color 0.2s ease;
-    }
+    .nav-links a { text-decoration: none; font-size: 0.94rem; font-weight: 500; color: var(--muted); transition: color 0.2s ease; }
     .nav-links a:hover { color: var(--gold-bright); }
-
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 11px 20px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; border: 1px solid transparent; border-radius: 999px; padding: 10px 18px;
+      font-size: 0.92rem; font-weight: 600; text-decoration: none;
       transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
     .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
     .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #171410; }
     .btn-ghost { background: rgba(255, 244, 224, 0.06); border-color: var(--border); color: var(--text); }
     .btn-ghost:hover { border-color: var(--border-accent); }
     .btn-whatsapp { background: var(--whatsapp); color: #0b1910; font-weight: 700; }
+    .btn-block { width: 100%; }
 
     .cart-count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 999px;
-      background: var(--terracotta);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+      background: var(--terracotta); color: #fff; font-size: 0.78rem; font-weight: 700;
     }
-
     .menu-toggle {
-      display: none;
-      background: rgba(255, 244, 224, 0.08);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 1.1rem;
+      display: none; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
+      background: rgba(255, 244, 224, 0.08); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; font-size: 1.1rem;
     }
 
     /* Hero */
     .hero {
-      position: relative;
-      min-height: 74vh;
-      display: flex;
-      align-items: center;
+      position: relative; min-height: 74vh; display: flex; align-items: center;
       padding: clamp(56px, 9vw, 110px) clamp(16px, 5vw, 64px);
       background-image:
         linear-gradient(105deg, rgba(14, 13, 12, 0.93) 0%, rgba(14, 13, 12, 0.74) 58%, rgba(14, 13, 12, 0.45) 100%),
         url('devanture.jpg');
-      background-size: cover;
-      background-position: center;
+      background-size: cover; background-position: center;
       border-bottom: 1px solid var(--border);
     }
-
     .hero-inner { max-width: 720px; position: relative; z-index: 2; }
-
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(229, 178, 76, 0.14);
-      border: 1px solid var(--border-accent);
-      color: var(--gold-bright);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(229, 178, 76, 0.14); border: 1px solid var(--border-accent); color: var(--gold-bright);
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 18px;
     }
-
     .hero h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.8rem, 7vw, 4.8rem);
-      line-height: 1.03;
-      letter-spacing: 0.02em;
-      margin-bottom: 16px;
+      font-size: clamp(2.8rem, 7vw, 4.8rem); line-height: 1.03; letter-spacing: 0.02em; margin-bottom: 16px;
     }
     .hero h1 span { color: var(--gold); }
-
-    .hero p {
-      font-size: clamp(1rem, 2vw, 1.18rem);
-      color: var(--muted);
-      max-width: 58ch;
-      margin-bottom: 28px;
-    }
-
+    .hero p { font-size: clamp(1rem, 2vw, 1.18rem); color: var(--muted); max-width: 58ch; margin-bottom: 28px; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--muted); }
     .hero-meta strong { color: var(--text); }
 
     /* Sections */
-    .container {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: clamp(52px, 7vw, 88px) clamp(16px, 5vw, 32px);
-    }
-
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 18px;
-      margin-bottom: 28px;
-    }
-
-    .section-kicker {
-      color: var(--gold);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .section-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2rem, 4.2vw, 3rem);
-      line-height: 1.1;
-    }
-
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: clamp(52px, 7vw, 88px) clamp(16px, 5vw, 32px); }
+    .section-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 28px; }
+    .section-kicker { color: var(--gold); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+    .section-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.1; }
     .section-note { color: var(--muted); font-size: 0.92rem; max-width: 48ch; }
 
     /* Contrôles du menu */
     .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 28px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      margin-bottom: 28px; padding: 14px 16px; border-radius: var(--radius-md);
+      background: var(--bg-elevated); border: 1px solid var(--border);
     }
-
     .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-
     .filter-btn {
-      padding: 8px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
+      min-height: 40px; padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: transparent;
+      color: var(--muted); font-size: 0.86rem; font-weight: 600; transition: all 0.2s ease;
     }
-
-    .filter-btn:hover,
-    .filter-btn.is-active {
-      background: var(--gold);
-      color: #16130f;
-      border-color: var(--gold);
-    }
-
+    .filter-btn:hover, .filter-btn.is-active { background: var(--gold); color: #16130f; border-color: var(--gold); }
     .search-input {
-      min-width: min(100%, 260px);
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 244, 224, 0.04);
-      color: var(--text);
-      font-size: 0.9rem;
-      outline: none;
+      min-width: min(100%, 260px); min-height: 44px; padding: 10px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(255, 244, 224, 0.04); color: var(--text); font-size: 0.9rem; outline: none;
     }
     .search-input:focus { border-color: var(--gold); }
+    .no-results { text-align: center; color: var(--muted); padding: 40px 0; }
 
     /* Grille des plats */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 24px;
-    }
-
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 24px; }
+    .menu-grid > * { min-width: 0; }
     .dish-card {
-      display: flex;
-      flex-direction: column;
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; border-radius: var(--radius-lg); background: var(--surface);
+      border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow);
       transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
     }
-
-    .dish-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-accent);
-      background: var(--surface-hover);
-    }
-
-    .dish-card[hidden] { display: none; }
-
-    .dish-media {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: #0d0c0b;
-      cursor: zoom-in;
-    }
-
-    .dish-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: transform 0.4s ease;
-    }
+    .dish-card:hover { transform: translateY(-4px); border-color: var(--border-accent); background: var(--surface-hover); }
+    .dish-media { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #0d0c0b; cursor: zoom-in; }
+    .dish-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.4s ease; }
     .dish-card:hover .dish-media img { transform: scale(1.04); }
-
+    .dish-media.no-photo { cursor: default; display: grid; place-items: center; background: linear-gradient(135deg, #2b221a, #15110d); }
+    .ph-label { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
     .dish-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(18, 17, 16, 0.84);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--gold-bright);
+      position: absolute; top: 12px; left: 12px; padding: 5px 11px; border-radius: 999px;
+      background: rgba(18, 17, 16, 0.84); backdrop-filter: blur(6px); border: 1px solid var(--border);
+      font-size: 0.76rem; font-weight: 600; color: var(--gold-bright);
     }
-
-    .dish-body {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      padding: 18px 20px 20px;
-      gap: 10px;
-    }
-
+    .dish-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; gap: 10px; }
     .dish-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
     .dish-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.48rem; font-weight: 700; line-height: 1.15; }
     .dish-price { font-size: 0.96rem; font-weight: 700; color: var(--gold-bright); white-space: nowrap; }
     .dish-desc { font-size: 0.9rem; color: var(--muted); flex: 1; }
-
-    .dish-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
+    .dish-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
     .price-hint { font-size: 0.76rem; color: var(--muted); }
-
     .add-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-accent);
-      background: rgba(229, 178, 76, 0.14);
-      color: var(--gold-bright);
-      font-size: 0.84rem;
-      font-weight: 600;
+      min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border-accent);
+      background: rgba(229, 178, 76, 0.14); color: var(--gold-bright); font-size: 0.86rem; font-weight: 600;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
     .add-btn:hover { background: var(--gold); color: #16130f; }
 
-    /* Formules / Plans */
+    /* Formules */
     .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
-
-    .plan-card {
-      padding: 26px;
-      border-radius: var(--radius-lg);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .plan-card.featured {
-      border-color: var(--border-accent);
-      background: linear-gradient(180deg, rgba(229, 178, 76, 0.11), rgba(27, 25, 23, 0.96));
-    }
-
+    .plans-grid > * { min-width: 0; }
+    .plan-card { padding: 26px; border-radius: var(--radius-lg); background: var(--bg-elevated); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px; }
+    .plan-card.featured { border-color: var(--border-accent); background: linear-gradient(180deg, rgba(229, 178, 76, 0.11), rgba(27, 25, 23, 0.96)); }
     .plan-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.65rem; color: var(--gold-bright); }
     .plan-price { font-size: 1.35rem; font-weight: 700; }
     .plan-list { list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 0.92rem; flex: 1; }
     .plan-list li::before { content: "• "; color: var(--gold); font-weight: 700; }
 
-    /* Présentation / Description du restaurant en fin de page */
+    /* À propos */
     .about-card {
-      padding: clamp(24px, 4vw, 40px);
-      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 40px); border-radius: var(--radius-lg);
       background: linear-gradient(145deg, rgba(28, 25, 22, 0.95), rgba(18, 17, 16, 0.98));
-      border: 1px solid var(--border-accent);
-      display: grid;
-      gap: 24px;
-      box-shadow: var(--shadow);
+      border: 1px solid var(--border-accent); display: grid; gap: 24px; box-shadow: var(--shadow);
     }
-
-    .about-lead {
-      font-size: 1.04rem;
-      color: var(--text);
-      max-width: 72ch;
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .pillar {
-      padding: 18px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 244, 224, 0.04);
-      border: 1px solid var(--border);
-    }
-
-    .pillar h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.35rem;
-      color: var(--gold-bright);
-      margin-bottom: 6px;
-    }
-
-    .pillar p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .about-top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
+    .about-top > * { min-width: 0; }
+    .about-lead { font-size: 1.04rem; color: var(--text); max-width: 72ch; display: grid; gap: 12px; }
+    .about-lead .muted { color: var(--muted); font-size: 0.94rem; }
+    .about-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 18%; border-radius: var(--radius-md); border: 1px solid var(--border); }
+    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .pillars-grid > * { min-width: 0; }
+    .pillar { padding: 18px; border-radius: var(--radius-md); background: rgba(255, 244, 224, 0.04); border: 1px solid var(--border); }
+    .pillar h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; color: var(--gold-bright); margin-bottom: 6px; }
+    .pillar p { font-size: 0.9rem; color: var(--muted); }
 
     /* Contact */
     .contact-box {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
-      padding: 28px;
-      border-radius: var(--radius-lg);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; padding: 28px;
+      border-radius: var(--radius-lg); background: var(--bg-elevated); border: 1px solid var(--border);
     }
-
-    .contact-item h3 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
+    .contact-box > * { min-width: 0; }
+    .contact-item h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 8px; }
     .contact-item p, .contact-item a { color: var(--muted); text-decoration: none; font-size: 0.96rem; }
     .contact-item a:hover { color: var(--text); }
+    .contact-item a.btn { color: #171410; }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px clamp(16px, 5vw, 64px);
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
+    footer { border-top: 1px solid var(--border); padding: 28px clamp(16px, 5vw, 64px); text-align: center; color: var(--muted); font-size: 0.88rem; }
 
-    /* Tiroir commande (Panier) */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 1000;
-      display: none;
-      justify-content: flex-end;
-    }
+    /* Tiroirs (panier et paramètres) */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 1000; display: none; justify-content: flex-end; }
     .drawer-backdrop.is-open { display: flex; }
-
     .drawer {
-      width: min(100%, 410px);
-      height: 100%;
-      background: var(--bg-elevated);
-      border-left: 1px solid var(--border);
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      width: min(100%, 430px); height: 100%; overflow-y: auto; background: var(--bg-elevated);
+      border-left: 1px solid var(--border); padding: 22px 18px; display: flex; flex-direction: column; gap: 16px;
     }
-
     .drawer-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
     .drawer-head h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.7rem; color: var(--gold); }
-
-    .icon-close {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 1.25rem;
-    }
-
-    .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-
-    .cart-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 12px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border);
-    }
-
+    .icon-close { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 1.25rem; }
+    .cart-items { display: flex; flex-direction: column; gap: 12px; }
+    .cart-empty { color: var(--muted); text-align: center; padding: 28px 8px; border: 1px dashed var(--border); border-radius: var(--radius-md); }
+    .cart-row { display: grid; gap: 10px; padding: 12px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); }
+    .cart-line1 { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .cart-name { font-weight: 600; }
+    .cart-unit { font-size: 0.8rem; color: var(--muted); }
+    .cart-sum { font-weight: 700; color: var(--gold-bright); white-space: nowrap; }
+    .cart-line2 { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .qty-controls { display: flex; align-items: center; gap: 8px; }
-    .qty-controls button {
-      width: 28px; height: 28px; border-radius: 8px;
-      border: 1px solid var(--border); background: rgba(255, 244, 224, 0.08); color: var(--text); font-weight: 700;
+    .qty-controls button { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255, 244, 224, 0.08); color: var(--text); font-weight: 700; font-size: 1.1rem; }
+    .qty-controls output { min-width: 28px; text-align: center; font-weight: 700; }
+    .link-btn { background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: 0.84rem; min-height: 40px; padding: 0 6px; }
+    .total-line { display: flex; justify-content: space-between; font-size: 1.08rem; font-weight: 700; color: var(--gold-bright); padding-top: 8px; border-top: 1px solid var(--border); }
+    .fine { font-size: 0.8rem; color: var(--muted); }
+    .order-form { display: grid; gap: 12px; }
+    .field { display: grid; gap: 6px; font-size: 0.88rem; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      font: inherit; font-weight: 400; color: var(--text); background: rgba(255, 244, 224, 0.05);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-height: 44px; width: 100%;
     }
-
-    .drawer-foot { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 12px; }
-    .total-line { display: flex; justify-content: space-between; font-size: 1.08rem; font-weight: 700; color: var(--gold-bright); }
+    .field select option { color: #111; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); outline: none; }
+    .status { font-size: 0.86rem; color: var(--muted); min-height: 1.3em; }
+    .status.error { color: var(--danger); }
+    .status a { color: var(--gold-bright); }
+    .set-block { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+    .set-block h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); }
 
     /* Lightbox */
-    .lightbox {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92);
-      z-index: 1200; display: none; align-items: center; justify-content: center; padding: 20px;
-    }
+    .lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); z-index: 1200; display: none; align-items: center; justify-content: center; padding: 20px; }
     .lightbox.is-open { display: flex; }
     .lightbox img { max-width: 94vw; max-height: 86vh; object-fit: contain; border-radius: var(--radius-md); }
-    .lightbox-close {
-      position: fixed; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%;
-      border: 1px solid var(--border); background: rgba(18, 17, 16, 0.85); color: var(--text); font-size: 1.6rem;
-    }
+    .lightbox-close { position: fixed; top: 18px; right: 22px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); background: rgba(18, 17, 16, 0.85); color: var(--text); font-size: 1.6rem; }
 
-    /* Bouton WhatsApp flottant */
+    /* WhatsApp flottant et message */
     .whatsapp-fab {
-      position: fixed; right: 20px; bottom: 20px; z-index: 750;
-      display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px; border-radius: 999px;
-      background: var(--whatsapp); color: #0b1910; font-weight: 700; text-decoration: none;
-      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
+      position: fixed; right: 16px; bottom: 16px; z-index: 750; display: inline-flex; align-items: center; gap: 10px;
+      min-height: 48px; padding: 12px 18px; border-radius: 999px; background: var(--whatsapp); color: #0b1910;
+      font-weight: 700; text-decoration: none; box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); z-index: 1300; max-width: calc(100vw - 32px);
+      background: #2a2118; color: var(--gold-bright); border: 1px solid var(--border-accent); border-radius: 999px;
+      padding: 10px 18px; font-size: 0.9rem; box-shadow: var(--shadow);
     }
 
     @media (max-width: 820px) {
       .nav-links {
-        position: fixed; top: 65px; left: 0; right: 0; flex-direction: column; align-items: flex-start;
+        position: fixed; top: 65px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 16px;
         padding: 18px 24px; background: rgba(18, 17, 16, 0.98); border-bottom: 1px solid var(--border); display: none;
       }
       .nav-links.is-open { display: flex; }
       .menu-toggle { display: inline-flex; }
-      .btn-ghost.hide-mobile { display: none; }
+      .hide-mobile { display: none; }
+      .brand { font-size: 1.4rem; letter-spacing: 0.05em; }
+      .nav-actions { gap: 6px; }
+      .btn { padding: 8px 14px; }
+      .about-top { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .navbar { gap: 6px; padding: 10px 10px; }
+      .brand { font-size: 1.15rem; letter-spacing: 0.03em; }
+      .nav-actions { gap: 4px; }
+      .nav-actions .btn { padding: 8px 10px; }
+      .menu-toggle { min-width: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
+
+  <div class="demo-banner">Proposition non officielle pour le Restaurant Las Vegas. Les plats et les prix sont des exemples, à confirmer avec le restaurant.</div>
 
   <header class="navbar">
     <a href="#" class="brand">Las Vegas</a>
@@ -529,84 +316,13 @@
     <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
       <a href="#menu">La Carte</a>
       <a href="#formules">Formules</a>
-      <a href="#a-propos">À propos</a>
+      <a href="#a-propos">Le restaurant</a>
       <a href="#contact">Contact</a>
     </nav>
 
     <div class="nav-actions">
       <a href="tel:+2250758050446" class="btn btn-ghost hide-mobile">07 58 05 04 46</a>
-      <button type="button" class="btn btn-gold cart-trigger" id="openCartBtn">
-        Panier <span class="cart-count" id="cartCount">0</span>
+      <button type="button" class="btn btn-gold" id="openCartBtn" aria-label="Ouvrir le panier">
+        Panier <span class="cart-count" id="cartCount" aria-live="polite">0</span>
       </button>
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">&#9776;</button>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="eyebrow">Livraison gratuite à N'dotré</div>
-      <h1>Restaurant <span>Las Vegas</span></h1>
-      <p>
-        Cuisine généreuse, shawarma, pâtisserie et glacier. Parcourez nos menus, composez votre commande en quelques clics et envoyez-la directement sur WhatsApp.
-      </p>
-      <div class="hero-cta">
-        <a href="#menu" class="btn btn-gold">Découvrir la carte</a>
-        <a href="https://wa.me/2250758050446?text=Bonjour%20Las%20Vegas%2C%20je%20souhaite%20commander." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-          WhatsApp direct
-        </a>
-      </div>
-      <div class="hero-meta">
-        <span>Tél. : <strong><a href="tel:+2250758050446">07 58 05 04 46</a></strong></span>
-        <span>Second numéro : <strong><a href="tel:+2250506821575">05 06 82 15 75</a></strong></span>
-      </div>
-    </div>
-  </section>
-
-  <main>
-    <section class="container" id="menu">
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">Sélection du jour</div>
-          <h2 class="section-title">La Carte &amp; les Prix</h2>
-        </div>
-        <p class="section-note">
-          Les tarifs en FCFA sont indicatifs. Cliquez sur une photo pour l'agrandir ou ajoutez au panier.
-        </p>
-      </div>
-
-      <div class="toolbar">
-        <div class="filters" role="tablist" aria-label="Filtrer la carte">
-          <button type="button" class="filter-btn is-active" data-filter="all">Tout</button>
-          <button type="button" class="filter-btn" data-filter="plats">Plats</button>
-          <button type="button" class="filter-btn" data-filter="snacks">Pizzas &amp; Snacks</button>
-          <button type="button" class="filter-btn" data-filter="salades">Salades</button>
-          <button type="button" class="filter-btn" data-filter="douceurs">Pâtisserie &amp; Glacier</button>
-          <button type="button" class="filter-btn" data-filter="facade">Ambiance</button>
-        </div>
-        <input type="search" class="search-input" id="searchInput" placeholder="Rechercher un menu...">
-      </div>
-
-      <div class="menu-grid" id="menuGrid">
-        <article class="dish-card" data-category="plats" data-name="plateau maison grillades alloco frites riz">
-          <div class="dish-media">
-            <img src="plats.jpg" alt="Plateau Maison Las Vegas" loading="lazy">
-            <span class="dish-tag">Plats</span>
-          </div>
-          <div class="dish-body">
-            <div class="dish-top">
-              <h3 class="dish-name">Plateau Maison</h3>
-              <span class="dish-price">6 500 FCFA</span>
-            </div>
-            <p class="dish-desc">Assiette complète avec accompagnements, sauces et garniture fraîche.</p>
-            <div class="dish-footer">
-              <span class="price-hint">Prix indicatif</span>
-              <button type="button" class="add-btn" data-id="plats" data-name="Plateau Maison" data-price="6500">Ajouter</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="dish-card" data-category="plats" data-name="poisson braise frit specialite">
-          <div class="dish-media">
-            <img src="poisson.jpg" alt="Spécialité Poisson Las Vegas" loading="lazy">
-            <span class="dish-tag">Plats</span>
-        
+      <button type="button" class="btn btn-ghost" id="openSettingsBtn" a
