@@ -11,8 +11,8 @@
     :root {
       --bg: #121110;
       --bg-elevated: #1b1917;
-      --surface: rgba(28, 25, 22, 0.86);
-      --surface-hover: rgba(38, 34, 30, 0.96);
+      --surface: rgba(28, 25, 22, 0.88);
+      --surface-hover: rgba(40, 36, 32, 0.96);
       --border: rgba(255, 244, 224, 0.12);
       --border-accent: rgba(229, 178, 76, 0.45);
       --text: #f7f3eb;
@@ -26,17 +26,8 @@
       --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
@@ -46,19 +37,9 @@
       overflow-x: hidden;
     }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
 
     /* Navigation */
     .navbar {
@@ -70,7 +51,7 @@
       justify-content: space-between;
       gap: 16px;
       padding: 14px clamp(16px, 5vw, 64px);
-      background: rgba(18, 17, 16, 0.84);
+      background: rgba(18, 17, 16, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -87,12 +68,7 @@
       white-space: nowrap;
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
+    .nav-links { display: flex; align-items: center; gap: 24px; }
     .nav-links a {
       text-decoration: none;
       font-size: 0.94rem;
@@ -100,16 +76,9 @@
       color: var(--muted);
       transition: color 0.2s ease;
     }
+    .nav-links a:hover { color: var(--gold-bright); }
 
-    .nav-links a:hover {
-      color: var(--gold-bright);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
 
     .btn {
       display: inline-flex;
@@ -124,35 +93,11 @@
       text-decoration: none;
       transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #171410;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 244, 224, 0.06);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--border-accent);
-    }
-
-    .btn-whatsapp {
-      background: var(--whatsapp);
-      color: #0b1910;
-      font-weight: 700;
-    }
-
-    .cart-trigger {
-      position: relative;
-    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #171410; }
+    .btn-ghost { background: rgba(255, 244, 224, 0.06); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--border-accent); }
+    .btn-whatsapp { background: var(--whatsapp); color: #0b1910; font-weight: 700; }
 
     .cart-count {
       display: inline-flex;
@@ -181,23 +126,19 @@
     /* Hero */
     .hero {
       position: relative;
-      min-height: 76vh;
+      min-height: 74vh;
       display: flex;
       align-items: center;
       padding: clamp(56px, 9vw, 110px) clamp(16px, 5vw, 64px);
       background-image:
-        linear-gradient(105deg, rgba(14, 13, 12, 0.92) 0%, rgba(14, 13, 12, 0.72) 55%, rgba(14, 13, 12, 0.45) 100%),
+        linear-gradient(105deg, rgba(14, 13, 12, 0.93) 0%, rgba(14, 13, 12, 0.74) 58%, rgba(14, 13, 12, 0.45) 100%),
         url('devanture.jpg');
       background-size: cover;
       background-position: center;
       border-bottom: 1px solid var(--border);
     }
 
-    .hero-inner {
-      max-width: 720px;
-      position: relative;
-      z-index: 2;
-    }
+    .hero-inner { max-width: 720px; position: relative; z-index: 2; }
 
     .eyebrow {
       display: inline-flex;
@@ -222,10 +163,7 @@
       letter-spacing: 0.02em;
       margin-bottom: 16px;
     }
-
-    .hero h1 span {
-      color: var(--gold);
-    }
+    .hero h1 span { color: var(--gold); }
 
     .hero p {
       font-size: clamp(1rem, 2vw, 1.18rem);
@@ -234,31 +172,16 @@
       margin-bottom: 28px;
     }
 
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .hero-meta strong {
-      color: var(--text);
-    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--muted); }
+    .hero-meta strong { color: var(--text); }
 
     /* Sections */
     .container {
       width: 100%;
       max-width: 1240px;
       margin: 0 auto;
-      padding: clamp(56px, 7vw, 92px) clamp(16px, 5vw, 32px);
+      padding: clamp(52px, 7vw, 88px) clamp(16px, 5vw, 32px);
     }
 
     .section-header {
@@ -267,7 +190,7 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 18px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .section-kicker {
@@ -285,11 +208,7 @@
       line-height: 1.1;
     }
 
-    .section-note {
-      color: var(--muted);
-      font-size: 0.9rem;
-      max-width: 46ch;
-    }
+    .section-note { color: var(--muted); font-size: 0.92rem; max-width: 48ch; }
 
     /* Contrôles du menu */
     .toolbar {
@@ -305,19 +224,15 @@
       border: 1px solid var(--border);
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .filter-btn {
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       transition: all 0.2s ease;
     }
@@ -339,15 +254,12 @@
       font-size: 0.9rem;
       outline: none;
     }
-
-    .search-input:focus {
-      border-color: var(--gold);
-    }
+    .search-input:focus { border-color: var(--gold); }
 
     /* Grille des plats */
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 24px;
     }
 
@@ -368,9 +280,7 @@
       background: var(--surface-hover);
     }
 
-    .dish-card[hidden] {
-      display: none;
-    }
+    .dish-card[hidden] { display: none; }
 
     .dish-media {
       position: relative;
@@ -388,10 +298,7 @@
       object-position: center;
       transition: transform 0.4s ease;
     }
-
-    .dish-card:hover .dish-media img {
-      transform: scale(1.04);
-    }
+    .dish-card:hover .dish-media img { transform: scale(1.04); }
 
     .dish-tag {
       position: absolute;
@@ -399,7 +306,7 @@
       left: 12px;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(18, 17, 16, 0.82);
+      background: rgba(18, 17, 16, 0.84);
       backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       font-size: 0.76rem;
@@ -415,32 +322,10 @@
       gap: 10px;
     }
 
-    .dish-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .dish-name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .dish-price {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      white-space: nowrap;
-    }
-
-    .dish-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-      flex: 1;
-    }
+    .dish-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .dish-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.48rem; font-weight: 700; line-height: 1.15; }
+    .dish-price { font-size: 0.96rem; font-weight: 700; color: var(--gold-bright); white-space: nowrap; }
+    .dish-desc { font-size: 0.9rem; color: var(--muted); flex: 1; }
 
     .dish-footer {
       display: flex;
@@ -451,10 +336,7 @@
       border-top: 1px solid var(--border);
     }
 
-    .price-hint {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
+    .price-hint { font-size: 0.76rem; color: var(--muted); }
 
     .add-btn {
       padding: 8px 14px;
@@ -466,18 +348,10 @@
       font-weight: 600;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-
-    .add-btn:hover {
-      background: var(--gold);
-      color: #16130f;
-    }
+    .add-btn:hover { background: var(--gold); color: #16130f; }
 
     /* Formules / Plans */
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 22px;
-    }
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
 
     .plan-card {
       padding: 26px;
@@ -494,31 +368,51 @@
       background: linear-gradient(180deg, rgba(229, 178, 76, 0.11), rgba(27, 25, 23, 0.96));
     }
 
-    .plan-name {
+    .plan-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.65rem; color: var(--gold-bright); }
+    .plan-price { font-size: 1.35rem; font-weight: 700; }
+    .plan-list { list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 0.92rem; flex: 1; }
+    .plan-list li::before { content: "• "; color: var(--gold); font-weight: 700; }
+
+    /* Présentation / Description du restaurant en fin de page */
+    .about-card {
+      padding: clamp(24px, 4vw, 40px);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(28, 25, 22, 0.95), rgba(18, 17, 16, 0.98));
+      border: 1px solid var(--border-accent);
+      display: grid;
+      gap: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-lead {
+      font-size: 1.04rem;
+      color: var(--text);
+      max-width: 72ch;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .pillar {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 244, 224, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .pillar h3 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.65rem;
-      color: var(--gold-bright);
-    }
-
-    .plan-price {
       font-size: 1.35rem;
-      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
     }
 
-    .plan-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .pillar p {
+      font-size: 0.9rem;
       color: var(--muted);
-      font-size: 0.92rem;
-      flex: 1;
-    }
-
-    .plan-list li::before {
-      content: "• ";
-      color: var(--gold);
-      font-weight: 700;
     }
 
     /* Contact */
@@ -539,17 +433,8 @@
       color: var(--gold);
       margin-bottom: 8px;
     }
-
-    .contact-item p,
-    .contact-item a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.96rem;
-    }
-
-    .contact-item a:hover {
-      color: var(--text);
-    }
+    .contact-item p, .contact-item a { color: var(--muted); text-decoration: none; font-size: 0.96rem; }
+    .contact-item a:hover { color: var(--text); }
 
     footer {
       border-top: 1px solid var(--border);
@@ -568,10 +453,7 @@
       display: none;
       justify-content: flex-end;
     }
-
-    .drawer-backdrop.is-open {
-      display: flex;
-    }
+    .drawer-backdrop.is-open { display: flex; }
 
     .drawer {
       width: min(100%, 410px);
@@ -584,160 +466,58 @@
       gap: 16px;
     }
 
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-    }
-
-    .drawer-head h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.7rem;
-      color: var(--gold);
-    }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    .drawer-head h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.7rem; color: var(--gold); }
 
     .icon-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      font-size: 1.25rem;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 1.25rem;
     }
 
-    .cart-items {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
 
     .cart-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border);
     }
 
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
     .qty-controls button {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(255, 244, 224, 0.08);
-      color: var(--text);
-      font-weight: 700;
+      width: 28px; height: 28px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(255, 244, 224, 0.08); color: var(--text); font-weight: 700;
     }
 
-    .drawer-foot {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .total-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-    }
+    .drawer-foot { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .total-line { display: flex; justify-content: space-between; font-size: 1.08rem; font-weight: 700; color: var(--gold-bright); }
 
     /* Lightbox */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      z-index: 1200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92);
+      z-index: 1200; display: none; align-items: center; justify-content: center; padding: 20px;
     }
-
-    .lightbox.is-open {
-      display: flex;
-    }
-
-    .lightbox img {
-      max-width: 94vw;
-      max-height: 86vh;
-      object-fit: contain;
-      border-radius: var(--radius-md);
-    }
-
+    .lightbox.is-open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 86vh; object-fit: contain; border-radius: var(--radius-md); }
     .lightbox-close {
-      position: fixed;
-      top: 18px;
-      right: 22px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(18, 17, 16, 0.85);
-      color: var(--text);
-      font-size: 1.6rem;
+      position: fixed; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--border); background: rgba(18, 17, 16, 0.85); color: var(--text); font-size: 1.6rem;
     }
 
     /* Bouton WhatsApp flottant */
     .whatsapp-fab {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 750;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 18px;
-      border-radius: 999px;
-      background: var(--whatsapp);
-      color: #0b1910;
-      font-weight: 700;
-      text-decoration: none;
+      position: fixed; right: 20px; bottom: 20px; z-index: 750;
+      display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px; border-radius: 999px;
+      background: var(--whatsapp); color: #0b1910; font-weight: 700; text-decoration: none;
       box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
     }
 
     @media (max-width: 820px) {
       .nav-links {
-        position: fixed;
-        top: 65px;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 18px 24px;
-        background: rgba(18, 17, 16, 0.98);
-        border-bottom: 1px solid var(--border);
-        display: none;
+        position: fixed; top: 65px; left: 0; right: 0; flex-direction: column; align-items: flex-start;
+        padding: 18px 24px; background: rgba(18, 17, 16, 0.98); border-bottom: 1px solid var(--border); display: none;
       }
-
-      .nav-links.is-open {
-        display: flex;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-      }
-
-      .btn-ghost.hide-mobile {
-        display: none;
-      }
+      .nav-links.is-open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+      .btn-ghost.hide-mobile { display: none; }
     }
   </style>
 </head>
@@ -749,6 +529,7 @@
     <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
       <a href="#menu">La Carte</a>
       <a href="#formules">Formules</a>
+      <a href="#a-propos">À propos</a>
       <a href="#contact">Contact</a>
     </nav>
 
@@ -766,7 +547,7 @@
       <div class="eyebrow">Livraison gratuite à N'dotré</div>
       <h1>Restaurant <span>Las Vegas</span></h1>
       <p>
-        Cuisine généreuse, shawarma, pâtisserie et glacier. Parcourez nos plats, composez votre commande en quelques clics et envoyez-la directement sur WhatsApp.
+        Cuisine généreuse, shawarma, pâtisserie et glacier. Parcourez nos menus, composez votre commande en quelques clics et envoyez-la directement sur WhatsApp.
       </p>
       <div class="hero-cta">
         <a href="#menu" class="btn btn-gold">Découvrir la carte</a>
@@ -789,7 +570,7 @@
           <h2 class="section-title">La Carte &amp; les Prix</h2>
         </div>
         <p class="section-note">
-          Les tarifs affichés en FCFA sont des repères indicatifs à ajuster selon votre grille officielle.
+          Les tarifs en FCFA sont indicatifs. Cliquez sur une photo pour l'agrandir ou ajoutez au panier.
         </p>
       </div>
 
@@ -797,16 +578,18 @@
         <div class="filters" role="tablist" aria-label="Filtrer la carte">
           <button type="button" class="filter-btn is-active" data-filter="all">Tout</button>
           <button type="button" class="filter-btn" data-filter="plats">Plats</button>
-          <button type="button" class="filter-btn" data-filter="specialites">Spécialités</button>
+          <button type="button" class="filter-btn" data-filter="snacks">Pizzas &amp; Snacks</button>
+          <button type="button" class="filter-btn" data-filter="salades">Salades</button>
+          <button type="button" class="filter-btn" data-filter="douceurs">Pâtisserie &amp; Glacier</button>
           <button type="button" class="filter-btn" data-filter="facade">Ambiance</button>
         </div>
-        <input type="search" class="search-input" id="searchInput" placeholder="Rechercher un plat...">
+        <input type="search" class="search-input" id="searchInput" placeholder="Rechercher un menu...">
       </div>
 
       <div class="menu-grid" id="menuGrid">
-        <article class="dish-card" data-category="plats" data-name="plateau plats maison grillades accompagnements">
+        <article class="dish-card" data-category="plats" data-name="plateau maison grillades alloco frites riz">
           <div class="dish-media">
-            <img src="plats.jpg" alt="Plateau de plats maison Las Vegas" loading="lazy">
+            <img src="plats.jpg" alt="Plateau Maison Las Vegas" loading="lazy">
             <span class="dish-tag">Plats</span>
           </div>
           <div class="dish-body">
@@ -824,4 +607,6 @@
 
         <article class="dish-card" data-category="plats" data-name="poisson braise frit specialite">
           <div class="dish-media">
-            <img src="poisson
+            <img src="poisson.jpg" alt="Spécialité Poisson Las Vegas" loading="lazy">
+            <span class="dish-tag">Plats</span>
+        
