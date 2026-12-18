@@ -1,250 +1,373 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Proposition de site pour le Restaurant Las Vegas : chawarma, plats, brochettes, entrées, pâtisserie, glaces et livraison.">
-<title>Restaurant Las Vegas</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@600;800&display=swap">
-<style>
-:root {
-  --bg: #FAF9F8;
-  --surface: #F0ECEA;
-  --ink: #1E1F2B;
-  --muted: #5E5A63;
-  --line: #E2DCD9;
-  --brand: #2E3040;
-  --brand-2: #1B1C27;
-  --accent: #C8312B;
-  --accent-ink: #FFFFFF;
-  --gold: #FFD27A;
-  --wa: #1FA855;
-  --wa-ink: #FFFFFF;
-  --font-display: "Syne", "Trebuchet MS", sans-serif;
-  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15151C; --surface: #1F2029; --ink: #F3F0EE; --muted: #B0AAB3; --line: #34353F;
-    --accent: #FF6B5E; --accent-ink: #2A0805; --wa: #2BC46B; --wa-ink: #04200F; color-scheme: dark;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; padding-bottom: 5rem; }
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; }
-p { margin: 0; }
-a { color: inherit; }
-img { max-width: 100%; display: block; }
-[hidden] { display: none !important; }
-.wrap { max-width: 62rem; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
-.demo-note { background: var(--brand-2); color: #fff; font-size: 0.8125rem; text-align: center; padding: 0.55rem 0; }
-.hero {
-  color: #fff; padding: 0.75rem 0 3.5rem;
-  background: linear-gradient(180deg, rgba(20,20,28,0.55) 0%, rgba(20,20,28,0.88) 100%), url("hero.jpg") center / cover no-repeat, var(--brand-2);
-}
-.hero nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0.5rem 0 4rem; }
-.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.02em; }
-.hero nav ul { display: flex; gap: 1.1rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; font-size: 0.9375rem; }
-.hero nav a { text-decoration: none; opacity: 0.9; }
-.hero nav a:hover { opacity: 1; text-decoration: underline; }
-.kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; font-weight: 700; color: var(--accent); }
-.hero .kicker { color: var(--gold); }
-.hero h1 { font-size: clamp(2.5rem, 11vw, 5rem); font-weight: 800; margin: 0.6rem 0 1rem; max-width: 12ch; }
-.hero p.lead { max-width: 34rem; font-size: 1.0625rem; }
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.7rem 1.4rem; border-radius: 999px; border: 2px solid transparent; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-.btn-wa { background: var(--wa); color: var(--wa-ink); }
-.btn-ghost { border-color: currentColor; background: transparent; color: inherit; }
-.btn-accent { background: var(--accent); color: var(--accent-ink); }
-.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-section { padding: 3.25rem 0; }
-section.alt { background: var(--surface); }
-section h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin: 0.4rem 0 1.5rem; }
-.menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
-.menu > * { min-width: 0; }
-.menu article { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; display: grid; gap: 0.5rem; align-content: start; }
-.menu h3 { font-size: 1.2rem; }
-.tag { justify-self: start; font-size: 0.75rem; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.6rem; }
-.small { color: var(--muted); font-size: 0.875rem; margin-top: 1rem; }
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem; }
-.gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
-form { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 1.25rem; display: grid; gap: 1rem; max-width: 34rem; }
-label { display: grid; gap: 0.35rem; font-weight: 700; font-size: 0.9375rem; }
-input, select, textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.8rem; min-height: 48px; width: 100%; }
-.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
-.contact > * { min-width: 0; }
-.contact dl { margin: 0; display: grid; gap: 0.9rem; }
-.contact dt { font-weight: 700; font-family: var(--font-display); }
-.contact dd { margin: 0; color: var(--muted); }
-.contact dd a { color: var(--ink); font-weight: 700; }
-.front { border-radius: 16px; width: 100%; max-height: 420px; object-fit: cover; object-position: 50% 20%; }
-footer { border-top: 1px solid var(--line); padding: 1.5rem 0; font-size: 0.875rem; color: var(--muted); }
-.wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 20; box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
-@media (max-width: 720px) { .contact { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: no-preference) { .btn { transition: transform 0.15s ease; } .btn:hover { transform: translateY(-2px); } }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Las Vegas — Restaurant • Shawarma • Pâtisserie • Glacier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #f5c542;
+      --bg-dark: #0e0e10;
+      --card-bg: rgba(20, 20, 24, 0.8);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f7f7f7;
+      --muted: #d4d4dc;
+      --whatsapp: #25D366;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text);
+      background-color: var(--bg-dark);
+      background-image:
+        linear-gradient(180deg, rgba(10, 10, 12, 0.72) 0%, rgba(10, 10, 12, 0.86) 55%, rgba(10, 10, 12, 0.95) 100%),
+        url('devanture.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6%;
+      background: rgba(12, 12, 15, 0.78);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-call {
+      background: var(--gold);
+      color: #111 !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700 !important;
+    }
+
+    header {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 20px 70px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 197, 66, 0.45);
+      background: rgba(245, 197, 66, 0.14);
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 5.2rem);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    header h1 span { color: var(--gold); }
+
+    .hero-subtitle {
+      max-width: 650px;
+      font-size: clamp(1rem, 2.2vw, 1.22rem);
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--gold); color: #111; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+
+    .hero-phones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-phones a { color: var(--gold); text-decoration: none; font-weight: 700; }
+
+    .menu-section {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 60px 20px 100px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: var(--gold);
+      margin: 14px auto 26px;
+      border-radius: 2px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .menu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 197, 66, 0.6);
+    }
+
+    .img-wrap { overflow: hidden; height: 240px; }
+    .menu-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .menu-info { padding: 18px 20px 22px; }
+    .menu-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .menu-info p { font-size: 0.92rem; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(8, 8, 10, 0.92);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    footer a { color: #fff; text-decoration: none; font-weight: 600; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1200;
+      padding: 20px;
+    }
+
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94%; max-height: 85vh; border-radius: 12px; }
+
+    .lightbox-close {
+      position: absolute;
+      top: 22px;
+      right: 28px;
+      font-size: 2.4rem;
+      color: #fff;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 62px;
+      height: 62px;
+      background: var(--whatsapp);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+      z-index: 1000;
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-float:hover { transform: scale(1.1); }
+    .whatsapp-float svg { width: 34px; height: 34px; fill: #fff; }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.nav-call) { display: none; }
+      body { background-attachment: scroll; }
+    }
+  </style>
 </head>
 <body>
 
-<div class="demo-note"><div class="wrap">Proposition de site non officielle, préparée pour le Restaurant Las Vegas. Photos et informations à valider avec le restaurant.</div></div>
-
-<header class="hero">
-  <div class="wrap">
-    <nav aria-label="Navigation principale">
-      <span class="logo" id="biz-name">Restaurant Las Vegas</span>
-      <ul>
-        <li><a href="#carte">Carte</a></li>
-        <li><a href="#galerie">Galerie</a></li>
-        <li><a href="#commander">Commander</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <p class="kicker">Chawarma · Pâtisserie · Glacier</p>
-    <h1>Un goût de fête à chaque repas.</h1>
-    <p class="lead">Plats, brochettes, entrées, pâtisserie et glaces. Livraison partout, gratuite à N'Dotré.</p>
-    <div class="actions">
-      <a class="btn btn-wa" data-wa href="https://wa.me/" target="_blank" rel="noopener noreferrer">Commander sur WhatsApp</a>
-      <a class="btn btn-ghost" href="tel:+2250758050446">Appeler</a>
+  <nav>
+    <a href="#" class="brand">Las Vegas</a>
+    <div class="nav-links">
+      <a href="#menu">Notre Menu</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+2250758050446" class="nav-call">07 58 05 04 46</a>
     </div>
+  </nav>
+
+  <header>
+    <span class="badge">Livraison gratuite à N'dotré</span>
+    <h1><span>Las</span> Vegas</h1>
+    <p class="hero-subtitle">Restaurant • Shawarma • Pâtisserie • Glacier. Commandez en un clic sur WhatsApp.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-primary">Voir le menu</a>
+      <a href="https://wa.me/2250758050446?text=Bonjour%20Las%20Vegas%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+        Commander sur WhatsApp
+      </a>
+    </div>
+    <div class="hero-phones">
+      <a href="tel:+2250758050446">07 58 05 04 46</a>
+      <span>/</span>
+      <a href="tel:+2250506821575">05 06 82 15 75</a>
+    </div>
+  </header>
+
+  <section id="menu" class="menu-section">
+    <h2 class="section-title">Notre Menu</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="img-wrap">
+          <img src="hero.jpg" alt="Ambiance et spécialités Las Vegas">
+        </div>
+        <div class="menu-info">
+          <h3>Spécialités Maison</h3>
+          <p>À découvrir sur commande via WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="img-wrap">
+          <img src="poisson.jpg" alt="Spécialité poisson">
+        </div>
+        <div class="menu-info">
+          <h3>Poisson</h3>
+          <p>Préparation fraîche et savoureuse.</p>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="img-wrap">
+          <img src="plats.jpg" alt="Plats du restaurant">
+        </div>
+        <div class="menu-info">
+          <h3>Nos Plats</h3>
+          <p>Assiettes généreuses et accompagnements au choix.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h3>Las Vegas</h3>
+    <p>Restaurant • Shawarma • Pâtisserie • Glacier — Livraison gratuite à N'dotré</p>
+    <p style="margin-top: 10px;">
+      <a href="tel:+2250758050446">07 58 05 04 46</a> &nbsp;|&nbsp; <a href="tel:+2250506821575">05 06 82 15 75</a>
+    </p>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
+    <img src="" alt="Aperçu" id="lightboxImg">
   </div>
-</header>
 
-<main>
-  <section id="carte">
-    <div class="wrap">
-      <p class="kicker">La carte</p>
-      <h2>Ce que vous pouvez commander</h2>
-      <div class="menu">
-        <article><h3>Chawarma</h3><p>Sandwichs et assiettes de chawarma.</p><span class="tag">Prix à venir</span></article>
-        <article><h3>Les plats</h3><p>Les plats du jour et les plats de la maison.</p><span class="tag">Prix à venir</span></article>
-        <article><h3>Les brochettes</h3><p>Brochettes grillées, à emporter ou livrées.</p><span class="tag">Prix à venir</span></article>
-        <article><h3>Les entrées</h3><p>Salades et entrées pour commencer.</p><span class="tag">Prix à venir</span></article>
-        <article><h3>Pâtisserie et glaces</h3><p>Pâtisseries et glaces pour finir en douceur.</p><span class="tag">Prix à venir</span></article>
-      </div>
-      <p class="small">Les catégories viennent de l'enseigne et des affiches du restaurant. Les plats et les prix seront ajoutés avec le restaurant.</p>
-    </div>
-  </section>
+  <a href="https://wa.me/2250758050446?text=Bonjour%20Las%20Vegas%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Contacter Las Vegas sur WhatsApp">
+    <svg viewBox="0 0 32 32">
+      <path d="M16.004 2.667C8.64 2.667 2.67 8.636 2.67 16c0 2.348.613 4.642 1.778 6.662L2.667 29.333l6.835-1.792A13.285 13.285 0 0 0 16.004 29.33c7.364 0 13.333-5.97 13.333-13.333 0-7.364-5.97-13.33-13.333-13.33zm0 24.442c-2.053 0-4.067-.553-5.823-1.598l-.418-.248-4.33 1.135 1.156-4.222-.272-.433a11.09 11.09 0 0 1-1.7-5.743c0-6.136 4.992-11.128 11.128-11.128 6.136 0 11.128 4.992 11.128 11.128 0 6.136-4.992 11.11-11.128 11.11zm6.1-8.33c-.334-.167-1.978-.976-2.284-1.087-.306-.11-.528-.167-.75.167-.223.334-.863 1.087-1.058 1.31-.195.222-.39.25-.724.083-.334-.167-1.41-.52-2.687-1.658-.993-.885-1.663-1.978-1.858-2.312-.195-.334-.02-.515.146-.68.15-.15.334-.39.5-.585.167-.195.223-.334.334-.557.11-.223.056-.418-.028-.585-.083-.167-.75-1.81-1.028-2.478-.27-.65-.546-.56-.75-.57l-.64-.01c-.223 0-.585.083-.89.418-.306.334-1.17 1.143-1.17 2.785s1.198 3.23 1.365 3.453c.167.223 2.357 3.6 5.71 5.048.798.344 1.42.55 1.906.704.8.254 1.53.218 2.106.132.643-.096 1.978-.808 2.256-1.588.278-.78.278-1.448.195-1.588-.083-.14-.306-.223-.64-.39z"/>
+    </svg>
+  </a>
 
-  <section id="galerie" class="alt">
-    <div class="wrap">
-      <p class="kicker">Galerie</p>
-      <h2>À table</h2>
-      <div class="gallery">
-        <img src="plats.jpg" alt="Plats en barquettes avec légumes" loading="lazy" width="720" height="967">
-        <img src="hero.jpg" alt="Pizza coupée en parts dans sa boîte" loading="lazy" width="630" height="860">
-        <img src="poisson.jpg" alt="Plat servi avec semoule et sauces" loading="lazy" width="720" height="868">
-        <img src="salade.jpg" alt="Salade avec morceaux de poulet grillé et sauce" loading="lazy" width="720" height="403">
-        <img src="frites.jpg" alt="Frites avec viande, légumes et sauce" loading="lazy" width="720" height="695">
-        <img src="devanture.jpg" alt="Devanture du restaurant avec l'enseigne et les affiches du menu" loading="lazy" width="720" height="823">
-      </div>
-      <p class="small">Photos provisoires. Elles seront remplacées par les photos fournies par le restaurant.</p>
-    </div>
-  </section>
-
-  <section id="commander">
-    <div class="wrap">
-      <p class="kicker">Commande</p>
-      <h2>Commandez par WhatsApp</h2>
-      <form id="order" novalidate>
-        <label for="name">Votre nom
-          <input id="name" name="name" type="text" autocomplete="name" maxlength="60" required placeholder="Ex. Kouassi">
-        </label>
-        <label for="mode">Comment souhaitez-vous recevoir votre commande ?
-          <select id="mode" name="mode">
-            <option>Livraison</option>
-            <option>À emporter</option>
-            <option>Sur place</option>
-          </select>
-        </label>
-        <label for="place">Quartier ou adresse (pour la livraison)
-          <input id="place" name="place" type="text" maxlength="100" placeholder="Ex. N'Dotré">
-        </label>
-        <label for="items">Votre commande
-          <textarea id="items" name="items" rows="3" maxlength="300" required placeholder="Ex. 2 chawarma, 1 portion de brochettes"></textarea>
-        </label>
-        <button class="btn btn-wa" type="submit">Envoyer ma commande sur WhatsApp</button>
-        <p id="form-msg" class="small" role="status"></p>
-        <a id="wa-fallback" href="https://wa.me/" target="_blank" rel="noopener noreferrer" hidden>Si WhatsApp ne s'ouvre pas, touchez ici.</a>
-      </form>
-    </div>
-  </section>
-
-  <section id="contact" class="alt">
-    <div class="wrap contact">
-      <div>
-        <p class="kicker">Contact</p>
-        <h2>Nous joindre</h2>
-        <dl>
-          <div><dt>Téléphone</dt><dd><a href="tel:+2250758050446">07 58 05 04 46</a> · <a href="tel:+2250506821575">05 06 82 15 75</a></dd></div>
-          <div><dt>Livraison</dt><dd>Partout, gratuite à N'Dotré (d'après l'enseigne, à confirmer)</dd></div>
-          <div><dt>Adresse</dt><dd>À compléter avec le restaurant</dd></div>
-          <div><dt>Horaires</dt><dd>À compléter avec le restaurant</dd></div>
-        </dl>
-        <p style="margin-top:1.25rem"><a class="btn btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+Las+Vegas+Abidjan" target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a></p>
-      </div>
-      <img class="front" src="devanture.jpg" alt="Devanture du Restaurant Las Vegas" loading="lazy" width="720" height="823">
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">© <span id="year"></span> Proposition de site pour le Restaurant Las Vegas, non officielle. Réalisé par [votre nom ou agence].</div>
-</footer>
-
-<a class="btn btn-wa wa-float" data-wa href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="Commander sur WhatsApp">WhatsApp</a>
-
-<script>
-/* ===== Configuration ===== */
-var CONFIG = {
-  businessName: "Restaurant Las Vegas",
-  // Numéro WhatsApp du restaurant, chiffres seulement, avec le code pays. Exemple : "2250700000000"
-  // Laissé vide pour la démonstration : à remplir seulement avec l'accord du restaurant.
-  whatsappNumber: "",
-  greeting: "Bonjour, je voudrais passer une commande."
-};
-/* ========================= */
-
-function waUrl(text) {
-  var digits = String(CONFIG.whatsappNumber).replace(/\D/g, "");
-  var base = digits ? "https://wa.me/" + digits : "https://wa.me/";
-  return base + "?text=" + encodeURIComponent(text);
-}
-
-document.getElementById("biz-name").textContent = CONFIG.businessName;
-document.getElementById("year").textContent = new Date().getFullYear();
-
-var waLinks = document.querySelectorAll("[data-wa]");
-for (var i = 0; i < waLinks.length; i++) {
-  waLinks[i].href = waUrl(CONFIG.greeting);
-}
-
-document.getElementById("order").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var f = e.target;
-  var msg = document.getElementById("form-msg");
-  var name = f.elements["name"].value.trim();
-  var mode = f.elements["mode"].value;
-  var place = f.elements["place"].value.trim();
-  var items = f.elements["items"].value.trim();
-  if (!name || !items) {
-    msg.textContent = "Remplissez votre nom et votre commande.";
-    return;
-  }
-  var text = "Bonjour, je souhaite commander.\n" +
-    "Nom : " + name + "\n" +
-    "Commande : " + items + "\n" +
-    "Mode : " + mode +
-    (place ? "\nQuartier ou adresse : " + place : "");
-  var fb = document.getElementById("wa-fallback");
-  fb.href = waUrl(text);
-  fb.hidden = false;
-  msg.textContent = "Votre message est prêt. Envoyez-le dans WhatsApp pour confirmer la commande.";
-  fb.click();
-});
-</script>
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.menu-card').forEach(card => {
+      card.addEventListener('click', () => {
+        lightboxImg.src = card.querySelector('img').src;
+        lightbox.classList.add('open');
+      });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+  </script>
 </body>
 </html>
+
