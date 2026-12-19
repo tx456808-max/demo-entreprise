@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="index, follow">
-  <meta name="description" content="Restaurant Las Vegas à N'dotré : shawarma, plats, grillades, entrées, pâtisserie et glacier. Livraison gratuite, composez votre panier et commandez sur WhatsApp.">
+  <meta name="description" content="Restaurant Las Vegas à N'dotré : shawarma, grillades, plats, pizzas, pâtisserie et glacier. Livraison gratuite, panier interactif et commande WhatsApp.">
   <title>Las Vegas — Restaurant, Shawarma, Pâtisserie &amp; Glacier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,8 +14,8 @@
     :root {
       --bg: #121110;
       --bg-elevated: #1b1917;
-      --surface: rgba(28, 25, 22, 0.88);
-      --surface-hover: rgba(40, 36, 32, 0.96);
+      --surface: rgba(28, 25, 22, 0.9);
+      --surface-hover: rgba(40, 36, 32, 0.98);
       --border: rgba(255, 244, 224, 0.12);
       --border-accent: rgba(229, 178, 76, 0.45);
       --text: #f7f3eb;
@@ -46,7 +45,8 @@
 
     img { display: block; max-width: 100%; }
     a { color: inherit; }
-    button { font-family: inherit; cursor: pointer; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
     [hidden] { display: none !important; }
     :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
 
@@ -76,7 +76,6 @@
       transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
     .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #171410; }
     .btn-ghost { background: rgba(255, 244, 224, 0.06); border-color: var(--border); color: var(--text); }
     .btn-ghost:hover { border-color: var(--border-accent); }
@@ -100,7 +99,7 @@
       padding: clamp(56px, 9vw, 110px) clamp(16px, 5vw, 64px);
       background-image:
         linear-gradient(105deg, rgba(14, 13, 12, 0.93) 0%, rgba(14, 13, 12, 0.74) 58%, rgba(14, 13, 12, 0.45) 100%),
-        url('devanture.jpg');
+        url('268256_2.jpg');
       background-size: cover; background-position: center;
       border-bottom: 1px solid var(--border);
     }
@@ -188,19 +187,20 @@
     .plan-list { list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 0.92rem; flex: 1; }
     .plan-list li::before { content: "• "; color: var(--gold); font-weight: 700; }
 
-    /* À propos */
+    /* Galerie & À propos */
+    .gallery-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .gallery-tile { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); background: var(--bg-elevated); }
+    .gallery-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; cursor: zoom-in; }
+    .gallery-caption { padding: 10px 14px; font-size: 0.85rem; color: var(--muted); }
+
     .about-card {
       padding: clamp(24px, 4vw, 40px); border-radius: var(--radius-lg);
       background: linear-gradient(145deg, rgba(28, 25, 22, 0.95), rgba(18, 17, 16, 0.98));
       border: 1px solid var(--border-accent); display: grid; gap: 24px; box-shadow: var(--shadow);
     }
-    .about-top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
-    .about-top > * { min-width: 0; }
-    .about-lead { font-size: 1.04rem; color: var(--text); max-width: 72ch; display: grid; gap: 12px; }
+    .about-lead { font-size: 1.04rem; color: var(--text); max-width: 72ch; display: grid; gap: 10px; }
     .about-lead .muted { color: var(--muted); font-size: 0.94rem; }
-    .about-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 18%; border-radius: var(--radius-md); border: 1px solid var(--border); }
     .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .pillars-grid > * { min-width: 0; }
     .pillar { padding: 18px; border-radius: var(--radius-md); background: rgba(255, 244, 224, 0.04); border: 1px solid var(--border); }
     .pillar h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; color: var(--gold-bright); margin-bottom: 6px; }
     .pillar p { font-size: 0.9rem; color: var(--muted); }
@@ -210,15 +210,14 @@
       display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; padding: 28px;
       border-radius: var(--radius-lg); background: var(--bg-elevated); border: 1px solid var(--border);
     }
-    .contact-box > * { min-width: 0; }
     .contact-item h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 8px; }
     .contact-item p, .contact-item a { color: var(--muted); text-decoration: none; font-size: 0.96rem; }
     .contact-item a:hover { color: var(--text); }
-    .contact-item a.btn { color: #171410; }
+    .contact-item a.btn { color: #0b1910; }
 
     footer { border-top: 1px solid var(--border); padding: 28px clamp(16px, 5vw, 64px); text-align: center; color: var(--muted); font-size: 0.88rem; }
 
-    /* Tiroirs (panier et paramètres) */
+    /* Tiroirs */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 1000; display: none; justify-content: flex-end; }
     .drawer-backdrop.is-open { display: flex; }
     .drawer {
@@ -253,7 +252,6 @@
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); outline: none; }
     .status { font-size: 0.86rem; color: var(--muted); min-height: 1.3em; }
     .status.error { color: var(--danger); }
-    .status a { color: var(--gold-bright); }
     .set-block { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
     .set-block h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); }
 
@@ -281,7 +279,7 @@
     .lightbox img { max-width: 94vw; max-height: 86vh; object-fit: contain; border-radius: var(--radius-md); }
     .lightbox-close { position: fixed; top: 18px; right: 22px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border); background: rgba(18, 17, 16, 0.85); color: var(--text); font-size: 1.6rem; }
 
-    /* WhatsApp flottant et message */
+    /* WhatsApp flottant & toast */
     .whatsapp-fab {
       position: fixed; right: 16px; bottom: 16px; z-index: 750; display: inline-flex; align-items: center; gap: 10px;
       min-height: 48px; padding: 12px 18px; border-radius: 999px; background: var(--whatsapp); color: #0b1910;
@@ -304,14 +302,6 @@
       .brand { font-size: 1.4rem; letter-spacing: 0.05em; }
       .nav-actions { gap: 6px; }
       .btn { padding: 8px 14px; }
-      .about-top { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 420px) {
-      .navbar { gap: 6px; padding: 10px 10px; }
-      .brand { font-size: 1.15rem; letter-spacing: 0.03em; }
-      .nav-actions { gap: 4px; }
-      .nav-actions .btn { padding: 8px 10px; }
-      .menu-toggle { min-width: 40px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -320,4 +310,18 @@
   </style>
 </head>
 <body>
-</html>
+
+  <header class="navbar">
+    <a href="#" class="brand">Las Vegas</a>
+    <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+      <a href="#menu">Menus</a>
+      <a href="#formules">Formules</a>
+      <a href="#a-propos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="btn btn-ghost hide-mobile" id="openSettingsBtn">Paramètres</button>
+      <button type="button" class="btn btn-gold cart-trigger" id="openCartBtn">
+        Panier <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button type="button" class="menu-t
