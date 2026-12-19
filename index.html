@@ -3,745 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Las Vegas — Restaurant, Shawarma, Pâtisserie &amp; Glacier</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Restaurant Las Vegas : chawarma, plats, brochettes, entrées, pâtisserie et glacier. Composez votre panier et commandez par WhatsApp.">
+  <title>Las Vegas — Restaurant, Chawarma, Pâtisserie &amp; Glacier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #121110;
-      --bg-elevated: #1b1917;
-      --surface: rgba(28, 25, 22, 0.86);
-      --surface-hover: rgba(38, 34, 30, 0.96);
-      --border: rgba(255, 244, 224, 0.12);
-      --border-accent: rgba(229, 178, 76, 0.45);
-      --text: #f7f3eb;
-      --muted: #c8c0b4;
-      --gold: #e5b24c;
-      --gold-bright: #f4cb73;
-      --terracotta: #d96b43;
-      --whatsapp: #25d366;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    /* Navigation */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px clamp(16px, 5vw, 64px);
-      background: rgba(18, 17, 16, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--gold);
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      font-size: 0.94rem;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold-bright);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 11px 20px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #171410;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 244, 224, 0.06);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--border-accent);
-    }
-
-    .btn-whatsapp {
-      background: var(--whatsapp);
-      color: #0b1910;
-      font-weight: 700;
-    }
-
-    .cart-trigger {
-      position: relative;
-    }
-
-    .cart-count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 999px;
-      background: var(--terracotta);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: rgba(255, 244, 224, 0.08);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 1.1rem;
-    }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      min-height: 76vh;
-      display: flex;
-      align-items: center;
-      padding: clamp(56px, 9vw, 110px) clamp(16px, 5vw, 64px);
-      background-image:
-        linear-gradient(105deg, rgba(14, 13, 12, 0.92) 0%, rgba(14, 13, 12, 0.72) 55%, rgba(14, 13, 12, 0.45) 100%),
-        url('devanture.jpg');
-      background-size: cover;
-      background-position: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-inner {
-      max-width: 720px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(229, 178, 76, 0.14);
-      border: 1px solid var(--border-accent);
-      color: var(--gold-bright);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.8rem, 7vw, 4.8rem);
-      line-height: 1.03;
-      letter-spacing: 0.02em;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 span {
-      color: var(--gold);
-    }
-
-    .hero p {
-      font-size: clamp(1rem, 2vw, 1.18rem);
-      color: var(--muted);
-      max-width: 58ch;
-      margin-bottom: 28px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .hero-meta strong {
-      color: var(--text);
-    }
-
-    /* Sections */
-    .container {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: clamp(56px, 7vw, 92px) clamp(16px, 5vw, 32px);
-    }
-
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 18px;
-      margin-bottom: 32px;
-    }
-
-    .section-kicker {
-      color: var(--gold);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .section-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2rem, 4.2vw, 3rem);
-      line-height: 1.1;
-    }
-
-    .section-note {
-      color: var(--muted);
-      font-size: 0.9rem;
-      max-width: 46ch;
-    }
-
-    /* Contrôles du menu */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 28px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.is-active {
-      background: var(--gold);
-      color: #16130f;
-      border-color: var(--gold);
-    }
-
-    .search-input {
-      min-width: min(100%, 260px);
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 244, 224, 0.04);
-      color: var(--text);
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--gold);
-    }
-
-    /* Grille des plats */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 24px;
-    }
-
-    .dish-card {
-      display: flex;
-      flex-direction: column;
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-    }
-
-    .dish-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-accent);
-      background: var(--surface-hover);
-    }
-
-    .dish-card[hidden] {
-      display: none;
-    }
-
-    .dish-media {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: #0d0c0b;
-      cursor: zoom-in;
-    }
-
-    .dish-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: transform 0.4s ease;
-    }
-
-    .dish-card:hover .dish-media img {
-      transform: scale(1.04);
-    }
-
-    .dish-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(18, 17, 16, 0.82);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--gold-bright);
-    }
-
-    .dish-body {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      padding: 18px 20px 20px;
-      gap: 10px;
-    }
-
-    .dish-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .dish-name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .dish-price {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      white-space: nowrap;
-    }
-
-    .dish-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-      flex: 1;
-    }
-
-    .dish-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .price-hint {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .add-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-accent);
-      background: rgba(229, 178, 76, 0.14);
-      color: var(--gold-bright);
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .add-btn:hover {
-      background: var(--gold);
-      color: #16130f;
-    }
-
-    /* Formules / Plans */
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 22px;
-    }
-
-    .plan-card {
-      padding: 26px;
-      border-radius: var(--radius-lg);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .plan-card.featured {
-      border-color: var(--border-accent);
-      background: linear-gradient(180deg, rgba(229, 178, 76, 0.11), rgba(27, 25, 23, 0.96));
-    }
-
-    .plan-name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.65rem;
-      color: var(--gold-bright);
-    }
-
-    .plan-price {
-      font-size: 1.35rem;
-      font-weight: 700;
-    }
-
-    .plan-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 0.92rem;
-      flex: 1;
-    }
-
-    .plan-list li::before {
-      content: "• ";
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    /* Contact */
-    .contact-box {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
-      padding: 28px;
-      border-radius: var(--radius-lg);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-    }
-
-    .contact-item h3 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .contact-item p,
-    .contact-item a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.96rem;
-    }
-
-    .contact-item a:hover {
-      color: var(--text);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px clamp(16px, 5vw, 64px);
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* Tiroir commande (Panier) */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 1000;
-      display: none;
-      justify-content: flex-end;
-    }
-
-    .drawer-backdrop.is-open {
-      display: flex;
-    }
-
-    .drawer {
-      width: min(100%, 410px);
-      height: 100%;
-      background: var(--bg-elevated);
-      border-left: 1px solid var(--border);
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-    }
-
-    .drawer-head h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.7rem;
-      color: var(--gold);
-    }
-
-    .icon-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      font-size: 1.25rem;
-    }
-
-    .cart-items {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .cart-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .qty-controls button {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: rgba(255, 244, 224, 0.08);
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    .drawer-foot {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .total-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-    }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      z-index: 1200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox.is-open {
-      display: flex;
-    }
-
-    .lightbox img {
-      max-width: 94vw;
-      max-height: 86vh;
-      object-fit: contain;
-      border-radius: var(--radius-md);
-    }
-
-    .lightbox-close {
-      position: fixed;
-      top: 18px;
-      right: 22px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(18, 17, 16, 0.85);
-      color: var(--text);
-      font-size: 1.6rem;
-    }
-
-    /* Bouton WhatsApp flottant */
-    .whatsapp-fab {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 750;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 18px;
-      border-radius: 999px;
-      background: var(--whatsapp);
-      color: #0b1910;
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
-    }
-
-    @media (max-width: 820px) {
-      .nav-links {
-        position: fixed;
-        top: 65px;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 18px 24px;
-        background: rgba(18, 17, 16, 0.98);
-        border-bottom: 1px solid var(--border);
-        display: none;
-      }
-
-      .nav-links.is-open {
-        display: flex;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-      }
-
-      .btn-ghost.hide-mobile {
-        display: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-panier.css">
 </head>
 <body>
+
+  <div class="demo-banner">Proposition non officielle pour le Restaurant Las Vegas. Les plats et les prix sont des exemples, à confirmer avec le restaurant.</div>
 
   <header class="navbar">
     <a href="#" class="brand">Las Vegas</a>
@@ -749,15 +24,19 @@
     <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
       <a href="#menu">La Carte</a>
       <a href="#formules">Formules</a>
+      <a href="#a-propos">Le restaurant</a>
       <a href="#contact">Contact</a>
     </nav>
 
     <div class="nav-actions">
       <a href="tel:+2250758050446" class="btn btn-ghost hide-mobile">07 58 05 04 46</a>
-      <button type="button" class="btn btn-gold cart-trigger" id="openCartBtn">
-        Panier <span class="cart-count" id="cartCount">0</span>
+      <button type="button" class="btn btn-gold" id="openCartBtn" aria-label="Ouvrir le panier">
+        Panier <span class="cart-count" id="cartCount" aria-live="polite">0</span>
       </button>
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">&#9776;</button>
+      <button type="button" class="btn btn-ghost" id="openSettingsBtn" aria-label="Ouvrir les paramètres">
+        <span aria-hidden="true">&#9881;</span><span class="hide-mobile">Paramètres</span>
+      </button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
     </div>
   </header>
 
@@ -766,13 +45,11 @@
       <div class="eyebrow">Livraison gratuite à N'dotré</div>
       <h1>Restaurant <span>Las Vegas</span></h1>
       <p>
-        Cuisine généreuse, shawarma, pâtisserie et glacier. Parcourez nos plats, composez votre commande en quelques clics et envoyez-la directement sur WhatsApp.
+        Chawarma, plats, brochettes, entrées, pâtisserie et glacier. Parcourez la carte, composez votre panier en quelques clics et envoyez votre commande directement sur WhatsApp.
       </p>
       <div class="hero-cta">
         <a href="#menu" class="btn btn-gold">Découvrir la carte</a>
-        <a href="https://wa.me/2250758050446?text=Bonjour%20Las%20Vegas%2C%20je%20souhaite%20commander." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-          WhatsApp direct
-        </a>
+        <a href="https://wa.me/" data-wa target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp direct</a>
       </div>
       <div class="hero-meta">
         <span>Tél. : <strong><a href="tel:+2250758050446">07 58 05 04 46</a></strong></span>
@@ -788,40 +65,185 @@
           <div class="section-kicker">Sélection du jour</div>
           <h2 class="section-title">La Carte &amp; les Prix</h2>
         </div>
-        <p class="section-note">
-          Les tarifs affichés en FCFA sont des repères indicatifs à ajuster selon votre grille officielle.
-        </p>
+        <p class="section-note">Prix en FCFA, indicatifs. Touchez une photo pour l'agrandir, ou ajoutez le plat au panier.</p>
       </div>
 
       <div class="toolbar">
-        <div class="filters" role="tablist" aria-label="Filtrer la carte">
-          <button type="button" class="filter-btn is-active" data-filter="all">Tout</button>
-          <button type="button" class="filter-btn" data-filter="plats">Plats</button>
-          <button type="button" class="filter-btn" data-filter="specialites">Spécialités</button>
-          <button type="button" class="filter-btn" data-filter="facade">Ambiance</button>
-        </div>
-        <input type="search" class="search-input" id="searchInput" placeholder="Rechercher un plat...">
+        <div class="filters" id="filters" aria-label="Filtrer la carte"></div>
+        <input type="search" class="search-input" id="searchInput" placeholder="Rechercher un plat..." aria-label="Rechercher un plat" maxlength="40">
       </div>
 
-      <div class="menu-grid" id="menuGrid">
-        <article class="dish-card" data-category="plats" data-name="plateau plats maison grillades accompagnements">
-          <div class="dish-media">
-            <img src="plats.jpg" alt="Plateau de plats maison Las Vegas" loading="lazy">
-            <span class="dish-tag">Plats</span>
-          </div>
-          <div class="dish-body">
-            <div class="dish-top">
-              <h3 class="dish-name">Plateau Maison</h3>
-              <span class="dish-price">6 500 FCFA</span>
-            </div>
-            <p class="dish-desc">Assiette complète avec accompagnements, sauces et garniture fraîche.</p>
-            <div class="dish-footer">
-              <span class="price-hint">Prix indicatif</span>
-              <button type="button" class="add-btn" data-id="plats" data-name="Plateau Maison" data-price="6500">Ajouter</button>
-            </div>
-          </div>
-        </article>
+      <div class="menu-grid" id="menuGrid"></div>
+      <p class="no-results" id="noResults" hidden>Aucun plat ne correspond à votre recherche.</p>
+    </section>
 
-        <article class="dish-card" data-category="plats" data-name="poisson braise frit specialite">
-          <div class="dish-media">
-            <img src="poisson
+    <section class="container pt0" id="formules">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Pour gagner du temps</div>
+          <h2 class="section-title">Nos formules</h2>
+        </div>
+        <p class="section-note">Exemples de formules, à confirmer avec le restaurant.</p>
+      </div>
+      <div class="plans-grid" id="plansGrid"></div>
+    </section>
+
+    <section class="container pt0" id="a-propos">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">À propos</div>
+          <h2 class="section-title">Le restaurant</h2>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-top">
+          <div class="about-lead">
+            <p>Las Vegas est un restaurant, une pâtisserie et un glacier. On y trouve du chawarma, des plats, des brochettes, des entrées, des desserts et des glaces, à emporter ou livrés.</p>
+            <p class="muted">L'histoire du restaurant, son adresse exacte et ses horaires seront ajoutés ici avec le propriétaire.</p>
+          </div>
+          <img class="about-img" src="devanture.jpg" alt="Devanture du Restaurant Las Vegas avec son enseigne et les affiches de la carte" loading="lazy" width="720" height="823">
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar"><h3>Une carte variée</h3><p>Chawarma, plats, brochettes, entrées, pâtisserie et glaces, comme sur l'enseigne.</p></div>
+          <div class="pillar"><h3>Livraison</h3><p>Livraison partout, gratuite à N'Dotré selon l'enseigne. Les frais ailleurs sont confirmés par le restaurant.</p></div>
+          <div class="pillar"><h3>Commande simple</h3><p>Composez votre panier et envoyez-le sur WhatsApp. Le restaurant confirme le total et le délai.</p></div>
+          <div class="pillar"><h3>Contact direct</h3><p>Par téléphone au 07 58 05 04 46 ou au 05 06 82 15 75, ou par WhatsApp.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container pt0" id="contact">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Nous joindre</div>
+          <h2 class="section-title">Contact</h2>
+        </div>
+      </div>
+      <div class="contact-box">
+        <div class="contact-item"><h3>Téléphone</h3><p><a href="tel:+2250758050446">07 58 05 04 46</a><br><a href="tel:+2250506821575">05 06 82 15 75</a></p></div>
+        <div class="contact-item"><h3>Livraison</h3><p>Partout, gratuite à N'Dotré (d'après l'enseigne, à confirmer).</p></div>
+        <div class="contact-item"><h3>Adresse et horaires</h3><p>À compléter avec le restaurant.</p></div>
+        <div class="contact-item"><h3>Commander</h3><p><a class="btn btn-whatsapp" data-wa href="https://wa.me/" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Proposition de site pour le Restaurant Las Vegas, non officielle. Réalisé par ALEX TOUSSAINT.</footer>
+
+  <a href="https://wa.me/" data-wa target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="Écrire sur WhatsApp">WhatsApp</a>
+
+  <!-- Panier -->
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="drawer-head">
+        <h2 id="cartTitle">Votre panier</h2>
+        <button type="button" class="icon-close" data-close aria-label="Fermer le panier">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <p class="cart-empty" id="cartEmpty">Votre panier est vide. Ajoutez des plats depuis la carte.</p>
+      <button type="button" class="btn btn-ghost btn-block" id="reorderBtn" hidden>Recommander ma dernière commande</button>
+      <div class="total-line"><span>Total estimé</span><span id="cartTotal">0 FCFA</span></div>
+      <p class="fine" id="deliveryNote"></p>
+      <p class="fine">Prix indicatifs : le restaurant confirme le total sur WhatsApp.</p>
+
+      <form class="order-form" id="orderForm" novalidate>
+        <label class="field" for="fName">Votre nom
+          <input id="fName" type="text" maxlength="60" autocomplete="name" placeholder="Ex. Kouassi">
+        </label>
+        <label class="field" for="fMode">Réception
+          <select id="fMode">
+            <option>Livraison</option>
+            <option>À emporter</option>
+            <option>Sur place</option>
+          </select>
+        </label>
+        <div class="order-form" id="fAddrWrap">
+          <label class="field" for="fZone">Zone de livraison
+            <select id="fZone"></select>
+          </label>
+          <label class="field" for="fAddr">Quartier ou adresse précise
+            <input id="fAddr" type="text" maxlength="100" autocomplete="street-address" placeholder="Ex. N'Dotré, près du marché">
+          </label>
+        </div>
+        <label class="field" for="fNote">Remarque (facultatif)
+          <textarea id="fNote" rows="2" maxlength="200" placeholder="Ex. sans piment"></textarea>
+        </label>
+        <button type="submit" class="btn btn-whatsapp btn-block" id="sendBtn">Envoyer ma commande sur WhatsApp</button>
+        <button type="button" class="btn btn-ghost btn-block" id="copyBtn">Copier le texte de la commande</button>
+        <p class="status" id="orderMsg" role="status"></p>
+        <a id="waFallback" href="https://wa.me/" target="_blank" rel="noopener noreferrer" hidden>Si WhatsApp ne s'ouvre pas, touchez ici.</a>
+        <button type="button" class="link-btn" id="clearBtn">Vider le panier</button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Choix du plat -->
+  <div class="drawer-backdrop sheet-backdrop" id="optBackdrop">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="optTitle">
+      <div class="drawer-head">
+        <h2 id="optTitle">Votre choix</h2>
+        <button type="button" class="icon-close" data-close aria-label="Fermer">&times;</button>
+      </div>
+      <p class="fine" id="optSub"></p>
+      <div id="optGroups"></div>
+      <div class="opt-qty">
+        <span>Quantité</span>
+        <div class="qty-controls">
+          <button type="button" id="optMinus" aria-label="Moins">−</button>
+          <output id="optQty">1</output>
+          <button type="button" id="optPlus" aria-label="Plus">+</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-gold btn-block" id="optAdd">Ajouter au panier</button>
+    </div>
+  </div>
+  <!-- Paramètres -->
+  <div class="drawer-backdrop" id="settingsBackdrop">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+      <div class="drawer-head">
+        <h2 id="setTitle">Paramètres</h2>
+        <button type="button" class="icon-close" data-close aria-label="Fermer les paramètres">&times;</button>
+      </div>
+      <form class="order-form" id="settingsForm" novalidate>
+        <div class="set-block">
+          <h3>Mes informations</h3>
+          <label class="field" for="sName">Nom
+            <input id="sName" type="text" maxlength="60" autocomplete="name">
+          </label>
+          <label class="field" for="sMode">Réception par défaut
+            <select id="sMode">
+              <option>Livraison</option>
+              <option>À emporter</option>
+              <option>Sur place</option>
+            </select>
+          </label>
+          <label class="field" for="sAddr">Quartier ou adresse
+            <input id="sAddr" type="text" maxlength="100" autocomplete="street-address">
+          </label>
+        </div>
+        <div class="set-block">
+          <h3>Numéro WhatsApp de commande</h3>
+          <label class="field" for="sWa">Numéro avec le code pays, chiffres seulement
+            <input id="sWa" type="tel" inputmode="numeric" maxlength="20" placeholder="Ex. 2250700000000">
+          </label>
+          <p class="fine">Pratique pour tester avec votre propre numéro. Ce réglage reste sur cet appareil. Laissez vide pour utiliser le numéro du restaurant.</p>
+        </div>
+        <button type="submit" class="btn btn-gold btn-block">Enregistrer</button>
+        <p class="status" id="setMsg" role="status"></p>
+        <button type="button" class="link-btn" id="resetBtn">Réinitialiser les paramètres</button>
+      </form>
+    </aside>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fermer la photo">&times;</button>
+    <img id="lightboxImg" src="devanture.jpg" alt="">
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+<script src="menu-data.js"></script>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+</body>
+</html>
